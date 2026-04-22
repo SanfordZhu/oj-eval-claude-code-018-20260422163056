@@ -46,23 +46,21 @@ bool isExplicitVoidCall(Expr expr) {
 }
 
 void REPL(){
-    // read - evaluation - print loop
     Assoc global_env = empty();
     while (1){
         #ifndef ONLINE_JUDGE
             std::cout << "scm> ";
         #endif
-        Syntax stx = readSyntax(std :: cin); // read
+        Syntax stx = readSyntax(std :: cin);
         try{
-            Expr expr = stx -> parse(global_env); // parse
-            // stx -> show(std :: cout); // syntax print
+            Expr expr = stx -> parse(global_env);
             Value val = expr -> eval(global_env);
             if (val -> v_type == V_TERMINATE)
                 break;
-            val -> show(std :: cout); // value print
+            if (val->v_type != V_VOID || isExplicitVoidCall(expr))
+                val -> show(std :: cout);
         }
         catch (const RuntimeError &RE){
-            // std :: cout << RE.message();
             std :: cout << "RuntimeError";
         }
         puts("");
